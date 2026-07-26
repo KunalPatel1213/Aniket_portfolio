@@ -92,6 +92,7 @@ const Project = () => {
 
   return (
     <section 
+      id="project"
       ref={sectionRef}
       className="relative w-full min-h-[calc(100vh-72px)] md:h-[calc(100vh-88px)] bg-[#A3A89E] text-black overflow-hidden flex items-center justify-center px-6 md:px-16 py-12"
     >

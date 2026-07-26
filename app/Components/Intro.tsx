@@ -1,116 +1,118 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
+import { 
+  FileSpreadsheet, 
+  BarChart3, 
+  Database, 
+  PieChart, 
+  Code2, 
+  LineChart, 
+  TrendingUp,
+  Layers
+} from 'lucide-react';
 
 const Intro = () => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const textContainerRef = useRef<HTMLDivElement>(null);
-  const trailContainerRef = useRef<HTMLDivElement>(null);
-  const [mouseX, setMouseX] = useState<number | null>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const subtitleRef = useRef<HTMLParagraphElement>(null);
+  const descRef = useRef<HTMLParagraphElement>(null);
+  const iconsRef = useRef<(HTMLDivElement | null)[]>([]);
 
-  const lines = ["Business", "Analyst"];
+  // Analytics tools with custom burst coordinates for crazy motion explosion entry
+  const analystTools = [
+    { icon: <FileSpreadsheet className="w-6 h-6 sm:w-7 sm:h-7 text-emerald-600" />, name: "Excel", finalTop: "15%", finalLeft: "8%" },
+    { icon: <BarChart3 className="w-6 h-6 sm:w-7 sm:h-7 text-amber-600" />, name: "Power BI", finalTop: "18%", finalRight: "10%" },
+    { icon: <Database className="w-6 h-6 sm:w-7 sm:h-7 text-blue-600" />, name: "SQL", finalBottom: "22%", finalLeft: "10%" },
+    { icon: <PieChart className="w-6 h-6 sm:w-7 sm:h-7 text-orange-600" />, name: "Tableau", finalBottom: "20%", finalRight: "12%" },
+    { icon: <Code2 className="w-5 h-5 sm:w-6 sm:h-6 text-indigo-600" />, name: "Python", finalTop: "45%", finalLeft: "4%" },
+    { icon: <LineChart className="w-5 h-5 sm:w-6 sm:h-6 text-purple-600" />, name: "Analytics", finalTop: "42%", finalRight: "6%" },
+    { icon: <TrendingUp className="w-5 h-5 sm:w-6 sm:h-6 text-rose-600" />, name: "Growth", finalBottom: "12%", finalLeft: "25%" },
+    { icon: <Layers className="w-5 h-5 sm:w-6 sm:h-6 text-cyan-600" />, name: "Pipeline", finalTop: "12%", finalRight: "28%" }
+  ];
 
-  // GSAP animation for text entering smoothly from the top
   useEffect(() => {
-    if (textContainerRef.current) {
-      gsap.fromTo(
-        textContainerRef.current,
-        { y: -100, opacity: 0 },
-        { y: 0, opacity: 1, duration: 1.2, ease: "power3.out" }
-      );
-    }
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
+
+      // 1. Initial state: Icons packed tightly in the center hidden
+      gsap.set(iconsRef.current, { scale: 0, opacity: 0, x: 0, y: 0, rotation: -180 });
+
+      // 2. Center Text entrance with staggered elastic motion
+      tl.fromTo(titleRef.current, { scale: 0.5, opacity: 0, y: 50 }, { scale: 1, opacity: 1, y: 0, duration: 1, ease: "back.out(1.7)" }, 0.2)
+        .fromTo(subtitleRef.current, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8 }, 0.5)
+        .fromTo(descRef.current, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8 }, 0.7);
+
+      // 3. Crazy explosion animation: icons shoot out from center to their responsive layout positions
+      iconsRef.current.forEach((icon, index) => {
+        if (icon) {
+          const randomRot = (Math.random() - 0.5) * 45;
+          tl.to(icon, {
+            scale: 1,
+            opacity: 1,
+            rotation: randomRot,
+            duration: 1.4,
+            ease: "elastic.out(1, 0.4)",
+          }, 0.3 + (index * 0.05));
+        }
+      });
+
+    }, containerRef);
+
+    return () => ctx.revert();
   }, []);
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = containerRef.current?.getBoundingClientRect();
-    if (rect) {
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      setMouseX(x);
-
-      // Create a small moving trail line element dynamically
-      if (trailContainerRef.current) {
-        const dot = document.createElement('div');
-        dot.className = 'absolute w-10 h-1 bg-black rounded-full pointer-events-none -translate-x-1/2 -translate-y-1/2 z-30';
-        dot.style.left = `${x}px`;
-        dot.style.top = `${y}px`;
-        
-        trailContainerRef.current.appendChild(dot);
-
-        // Animate the line: fade out and shrink quickly from behind so it leaves a disappearing trail
-        gsap.to(dot, {
-          scale: 0.2,
-          opacity: 0,
-          duration: 0.3,
-          ease: "power2.out",
-          onComplete: () => {
-            dot.remove();
-          }
-        });
-      }
-    }
-  };
-
-  const handleMouseLeave = () => {
-    setMouseX(null);
-  };
-
   return (
-    <section className="relative w-full h-[calc(100vh-72px)] md:h-[calc(100vh-88px)] bg-[#E96B33] overflow-hidden flex items-center justify-center">
-
-      {/* --- Dynamic Trail Container for the moving line --- */}
-      <div ref={trailContainerRef} className="absolute inset-0 pointer-events-none overflow-hidden z-30" />
-
-      {/* --- Background Giant Text (Business Analyst on Two Lines with Proximity Effect) --- */}
-      <div
-        ref={containerRef}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        className="absolute inset-0 flex items-center justify-center select-none z-20 px-2 cursor-default"
-      >
-        <div ref={textContainerRef} className="flex flex-col items-center justify-center">
-          {lines.map((line, lineIndex) => (
-            <h1 
-              key={lineIndex} 
-              className="text-[14vw] sm:text-[16vw] md:text-[18vw] font-black tracking-tighter text-white opacity-95 leading-[0.85] text-center whitespace-nowrap flex"
-            >
-              {line.split('').map((char, charIndex) => {
-                let scaleY = 1;
-                const globalIndex = lineIndex === 0 ? charIndex : lines[0].length + charIndex;
-
-                if (mouseX !== null && containerRef.current) {
-                  const spans = containerRef.current.querySelectorAll('span[data-char]');
-                  const span = spans[globalIndex] as HTMLElement | undefined;
-                  if (span) {
-                    const spanRect = span.getBoundingClientRect();
-                    const containerRect = containerRef.current.getBoundingClientRect();
-                    const spanCenter = spanRect.left - containerRect.left + spanRect.width / 2;
-                    const distance = Math.abs(mouseX - spanCenter);
-                    const maxDistance = 150;
-                    const proximity = Math.max(0, 1 - distance / maxDistance);
-                    scaleY = 1 + proximity * 0.6;
-                  }
-                }
-
-                return (
-                  <span
-                    key={charIndex}
-                    data-char
-                    style={{
-                      display: 'inline-block',
-                      transform: `scaleY(${scaleY})`,
-                      transformOrigin: 'bottom',
-                      transition: 'transform 0.15s ease-out',
-                    }}
-                  >
-                    {char === ' ' ? '\u00A0' : char}
-                  </span>
-                );
-              })}
-            </h1>
-          ))}
+    <section 
+      id="home" 
+      ref={containerRef}
+      className="relative w-full h-[calc(100vh-72px)] md:h-[calc(100vh-88px)] bg-[#E96B33] overflow-hidden flex items-center justify-center px-4 sm:px-6 md:px-12"
+    >
+      {/* Floating Animated Analytics Tech Icons */}
+      {analystTools.map((tool, index) => (
+        <div
+          key={index}
+          ref={(el) => { iconsRef.current[index] = el; }}
+          className="absolute hidden sm:flex items-center justify-center w-12 h-12 md:w-16 md:h-16 bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-white/30 hover:scale-125 transition-transform duration-300 cursor-pointer group"
+          style={{
+            top: tool.finalTop,
+            left: tool.finalLeft,
+            right: tool.finalRight,
+            bottom: tool.finalBottom,
+          }}
+          title={tool.name}
+        >
+          <div className="group-hover:rotate-12 transition-transform duration-300">
+            {tool.icon}
+          </div>
         </div>
+      ))}
+
+      {/* Central Powerful Content */}
+      <div className="max-w-4xl w-full text-center flex flex-col items-center justify-center space-y-4 sm:space-y-6 z-20 px-2 sm:px-4">
+        
+        <h1 
+          ref={titleRef}
+          className="text-5xl sm:text-7xl md:text-9xl font-black tracking-tighter text-[#FFF2E2] leading-[0.95] drop-shadow-2xl"
+        >
+          Aniket Patel
+        </h1>
+
+        <p 
+          ref={subtitleRef}
+          className="text-xl sm:text-2xl md:text-4xl font-extrabold tracking-widest text-[#2B1810] uppercase drop-shadow-sm"
+        >
+          Business Analyst
+        </p>
+
+        <p 
+          ref={descRef}
+          className="text-sm sm:text-base md:text-xl text-white/95 max-w-2xl font-medium leading-relaxed tracking-wide drop-shadow px-2"
+        >
+          Engineering data pipelines, decoding market behavior, and transforming raw datasets into high-impact growth execution plans.
+        </p>
+
       </div>
 
     </section>

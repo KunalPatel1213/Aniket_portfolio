@@ -46,6 +46,7 @@ const Contect = () => {
 
   return (
     <section 
+      id="contect"
       ref={containerRef}
       className="relative w-full min-h-[calc(100vh-72px)] md:h-[calc(100vh-88px)] bg-[#E96B33] text-black overflow-hidden flex flex-col justify-between px-6 md:px-16 py-12"
     >

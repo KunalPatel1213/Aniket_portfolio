@@ -7,11 +7,11 @@ const Navbar = () => {
   const [hoveredItem, setHoveredItem] = useState<string | null>(null);
 
   const navLinks = [
-    { name: 'About', link: '#' },
-    { name: 'Our Product', link: '#' },
-    { name: 'Community Board', link: '#' },
-    { name: 'Pricing', link: '#' },
-    { name: 'FAQ', link: '#' },
+    { name: 'Home', link: '#home' },
+    { name: 'About', link: '#about' },
+    { name: 'Project', link: '#project' },
+    { name: 'Achievement', link: '#achievement' },
+    { name: 'Contect', link: '#contect' },
   ];
 
   return (
@@ -20,11 +20,11 @@ const Navbar = () => {
         
         {/* --- Left Brand Section --- */}
         <div className="flex flex-col">
-          <a href="#" className="text-lg md:text-xl font-bold tracking-wider">
-            FOLLOW. ART
+          <a href="#home" className="text-lg md:text-xl font-bold tracking-wider">
+            Aniket Patel
           </a>
           <span className="text-xs md:text-sm text-white/90 font-light">
-            One Practice. One Card
+            Data Insights to Business Impact
           </span>
         </div>
 
@@ -55,6 +55,7 @@ const Navbar = () => {
                 className="group relative inline-block cursor-pointer"
                 onMouseEnter={() => setHoveredItem(`nav-${index}`)}
                 onMouseLeave={() => setHoveredItem(null)}
+                onClick={() => setIsMenuOpen(false)}
               >
                 <RoughNotation 
                   type="highlight" 
@@ -73,24 +74,21 @@ const Navbar = () => {
             ))}
           </ul>
 
-          {/* Right side auth links */}
+          {/* Right side Resume download button */}
           <div className="flex items-center gap-6 text-sm md:text-base font-medium pt-4 md:pt-0 border-t md:border-t-0 border-white/20 w-4/5 md:w-auto justify-center">
             <div 
               className="group relative inline-block cursor-pointer"
-              onMouseEnter={() => setHoveredItem('login')}
+              onMouseEnter={() => setHoveredItem('resume')}
               onMouseLeave={() => setHoveredItem(null)}
             >
-              <RoughNotation type="highlight" show={hoveredItem === 'login'} color="black" strokeWidth={18} iterations={2} animationDuration={800} padding={[2, 6]}>
-                <a href="#" className="relative z-10 transition-opacity">Login</a>
-              </RoughNotation>
-            </div>
-            <div 
-              className="group relative inline-block cursor-pointer"
-              onMouseEnter={() => setHoveredItem('join')}
-              onMouseLeave={() => setHoveredItem(null)}
-            >
-              <RoughNotation type="highlight" show={hoveredItem === 'join'} color="black" strokeWidth={18} iterations={2} animationDuration={800} padding={[2, 6]}>
-                <a href="#" className="relative z-10 transition-opacity">Join</a>
+              <RoughNotation type="highlight" show={hoveredItem === 'resume'} color="black" strokeWidth={18} iterations={2} animationDuration={800} padding={[2, 6]}>
+                <a 
+                  href="/resume.pdf" 
+                  download="Aniket_Patel_Resume.pdf" 
+                  className="relative z-10 transition-opacity"
+                >
+                  Resume
+                </a>
               </RoughNotation>
             </div>
           </div>

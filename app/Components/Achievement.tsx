@@ -11,6 +11,8 @@ if (typeof window !== 'undefined') {
 const Achievement = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
+  const contentRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const imageRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const achievementsData = [
     {
@@ -33,7 +35,37 @@ const Achievement = () => {
     const cards = cardsRef.current.filter(Boolean);
     
     const ctx = gsap.context(() => {
+      // Entry load animation for the first card and container
+      gsap.fromTo(
+        containerRef.current,
+        { opacity: 0 },
+        { opacity: 1, duration: 0.6, ease: "power2.out" }
+      );
+
       cards.forEach((card, index) => {
+        // Animate elements inside the card when they mount/scroll into view
+        const content = contentRefs.current[index];
+        const image = imageRefs.current[index];
+
+        if (content && image) {
+          gsap.fromTo(
+            [content.children, image],
+            { y: 50, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.8,
+              stagger: 0.15,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: card,
+                start: "top 75%",
+                toggleActions: "play none none reverse"
+              }
+            }
+          );
+        }
+
         if (index === 0) return;
 
         gsap.to(card, {
@@ -53,7 +85,7 @@ const Achievement = () => {
   }, []);
 
   return (
-    <div ref={containerRef} className="relative w-full bg-[#7A8B95] text-black">
+    <div id="achievement" ref={containerRef} className="relative w-full bg-[#7A8B95] text-black opacity-0">
       {achievementsData.map((item, index) => (
         <div
           key={item.id}
@@ -64,7 +96,10 @@ const Achievement = () => {
           <div className="max-w-7xl w-full grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center h-full">
             
             {/* Left Side: Content */}
-            <div className="flex flex-col justify-center space-y-4 md:space-y-6">
+            <div 
+              ref={(el) => { contentRefs.current[index] = el; }}
+              className="flex flex-col justify-center space-y-4 md:space-y-6"
+            >
               <span className="bg-[#E96B33] text-white text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider w-max">
                 Achievement 0{item.id} / 02
               </span>
@@ -80,7 +115,10 @@ const Achievement = () => {
             </div>
 
             {/* Right Side: Image Placeholder */}
-            <div className="relative w-full h-[35vh] md:h-[65vh] bg-white rounded-3xl overflow-hidden shadow-2xl flex items-center justify-center border border-black/20">
+            <div 
+              ref={(el) => { imageRefs.current[index] = el; }}
+              className="relative w-full h-[35vh] md:h-[65vh] bg-white rounded-3xl overflow-hidden shadow-2xl flex items-center justify-center border border-black/20"
+            >
               <img 
                 src={item.image} 
                 alt={item.title}
