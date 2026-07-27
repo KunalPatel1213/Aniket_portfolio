@@ -18,31 +18,31 @@ const Project = () => {
   const projects = [
     {
       id: '1',
+      title: 'Inventory Management System',
+      category: 'Business Analysis & Case Study',
+      description: 'End-to-end BA case study to automate manual inventory tracking via Excel. Delivered complete functional documentation, process flow mapping, wireframes, dashboard KPIs, and UAT test cases.',
+      tools: ['BRD / SRD', 'Figma', 'Draw.io', 'RTM', 'Power BI', 'Excel']
+    },
+    {
+      id: '2',
       title: 'Heart Disease Analysis Dashboard',
       category: 'Healthcare Data Analysis',
       description: 'Analyzed healthcare data to understand patient survival rates, death events, diabetes impact, cancer cases, and age-group trends. Built KPI cards, interactive reports, and a dark theme dashboard layout.',
       tools: ['Power BI', 'Data Cleaning', 'DAX Basics', 'Dashboard Design']
     },
     {
-      id: '2',
+      id: '3',
       title: 'Conditional Bar Chart & Slicer Report',
       category: 'Interactive Visuals',
       description: 'Built an interactive dashboard where charts change dynamically based on the selected employee or filter, improving user-friendliness and dashboard storytelling.',
       tools: ['Conditional Formatting', 'Interactive Slicers', 'Dynamic Bar Charts', 'Power BI']
     },
     {
-      id: '3',
+      id: '4',
       title: 'Interactive Sales Dashboard',
       category: 'Business Intelligence',
       description: 'Completed a multi-page interactive Sales Dashboard featuring KPI cards for Sales, Budget & Growth, monthly sales trends, segment/category insights, and advanced data modeling.',
       tools: ['Power BI', 'DAX Measures', 'Data Modeling', 'Multi-page Navigation']
-    },
-    {
-      id: '4',
-      title: 'HR Analytics Dashboard',
-      category: 'Employee Insights',
-      description: 'Tracked employee behavior patterns and trends including attrition rate (237 out of 1,480 employees), average salary (6.50K), tenure, education field distribution, and job satisfaction across roles.',
-      tools: ['Power BI', 'Data Transformation', 'HR Analytics', 'Data Visualization']
     }
   ];
 
@@ -109,7 +109,7 @@ const Project = () => {
               Turning raw data into meaningful business insights.
             </p>
             <p className="text-sm md:text-base text-black/80 leading-relaxed">
-              Explore interactive Power BI dashboards covering healthcare analytics, sales performance, dynamic slicers, and HR metrics. Click any project card to expand.
+              Explore interactive Power BI dashboards and Business Analysis case studies covering inventory management, sales performance, and healthcare metrics. Click any project card to expand.
             </p>
           </div>
         </div>
@@ -143,7 +143,7 @@ const Project = () => {
             <div className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-10 bg-black/60 backdrop-blur-md">
               <motion.div
                 layoutId={`card-${project.id}`}
-                className="bg-black text-white w-full max-w-3xl rounded-3xl p-8 md:p-12 relative shadow-2xl flex flex-col justify-between min-h-[450px]"
+                className="bg-black text-white w-full max-w-3xl rounded-3xl p-8 md:p-12 relative shadow-2xl flex flex-col justify-between max-h-[85vh] overflow-y-auto"
               >
                 {/* Close Button */}
                 <button
